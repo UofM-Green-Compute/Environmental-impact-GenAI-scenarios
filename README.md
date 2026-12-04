@@ -3,11 +3,11 @@
 Reproducible Jupyter notebooks that compare three published ways of estimating the energy used by large-language-model
 inference, for Anthropic Claude and OpenAI GPT models and for five office tasks:
 
-| Method | Unit | What it is |
-|---|---|---|
-| **CLEER** (Sustainable AI Group, release 2026-09-09) | energy per *session* | Published per-model figures for 6 workloads (chat/agentic x light/typical/heavy). Per-token intensities and token counts are not published. |
-| **EcoLogits** v0.11.2 (mlco2/ecologits) | energy per *request* | Bottom-up model: total parameters set the GPU count, active parameters set energy per output token. Reimplemented here. |
-| **Joule/Oviedo et al. 2026** | energy per *query* | Throughput-based Monte Carlo (PUE x node power x tokens / measured tokens-per-second) for >200B open models. Reproduced here. |
+| Method | Link | Unit | What it is |
+|---|---|---|---|
+| **CLEER** (Sustainable AI Group, release 2026-09-09) | <https://cleerdash.sustainableaigroup.com/> | energy per *session* | Published per-model figures for 6 workloads (chat/agentic x light/typical/heavy). Per-token intensities and token counts are not published. |
+| **EcoLogits** v0.11.2 | <https://ecologits.ai/latest/> | energy per *request* | Bottom-up model: total parameters set the GPU count, active parameters set energy per output token. Re-implemented here. |
+| **Joule/Oviedo et al. 2026** | <https://www.cell.com/joule/fulltext/S2542-4351(26)00114-5> | energy per *query* | Throughput-based Monte Carlo (PUE x node power x tokens / measured tokens-per-second) for >200B open models. Reproduced here. |
 
 All energies are full-facility (data-centre PUE included), in watt-hours (Wh).
 
@@ -57,82 +57,9 @@ downloads the four CLEER files from commit `457c70e` of `sustainableaigroup/CLEE
 `python fetch_cleer_data.py` does the same from the command line. Internet access to `raw.githubusercontent.com` is
 needed once.
 
-Run all cells. Figures and tables are written to the repository root (ignored by git); `results/` holds the reference
-snapshot produced from the committed code. The Monte Carlo is seeded, so a re-run reproduces the snapshot.
+Run all cells. Figures and tables are written to the repository root (but ignored by git); `results/` holds the reference
+snapshot produced from the committed code. The Monte Carlo is seeded, so a re-run will reproduces the snapshot.
 Tested with Python 3.11, numpy 2.4, pandas 2.3, matplotlib 3.11 and nbformat 5.11.
-
-## Main results
-
-### Reproduction check (Joule/Oviedo)
-
-| Output tokens (median) | This reproduction | Paper |
-|---|---|---|
-| 300 | 0.294 Wh | 0.31 Wh |
-| ~5,000 | 3.515 Wh | 3.91 Wh |
-
-### Validation against GPU measurements of open models
-
-Five measurements (ML.ENERGY v2.0/v3.0; Caravaca et al. 2025), 300 output tokens:
-
-| | Within 2x of measurement | Geometric-mean predicted / measured |
-|---|---|---|
-| Joule/Oviedo | 4 of 5 | 1.11 |
-| EcoLogits | 2 of 5 | 2.36 |
-
-![Validation](results/figures/open_model_validation.png)
-
-### Claude, 100,000-output-token agentic session vs CLEER Agentic-Typical
-
-| Comparison | Ratio to CLEER |
-|---|---|
-| EcoLogits default (80 GB GPUs, FP16), >200B models | 12.1-45.1x |
-| EcoLogits with 192 GB GPUs at FP8, >200B models | 1.6-11.3x |
-| EcoLogits default, Claude Haiku 4.5 | 1.7-4.7x |
-| Joule/Oviedo >200B median (61.4 Wh; IQR 41.4-223.0 Wh) | 0.8-4.9x |
-
-Most of the EcoLogits excess comes from its GPU-count term (80 GB GPUs at FP16), not from embodied emissions.
-
-![Claude comparison](results/figures/cleer_vs_ecologits.png)
-
-### OpenAI models, same session
-
-| Comparison | Ratio to CLEER |
-|---|---|
-| EcoLogits default, >200B / <=200B closed models | 4.1-43.9x / 3.6-75.1x |
-| EcoLogits with 192 GB GPUs at FP8, >200B / <=200B | 0.5-11.0x / 2.5-9.4x |
-| Joule/Oviedo median, >200B | 1.2-5.8x |
-| gpt-oss-120B / gpt-oss-20B energy ratio at batch 384 | CLEER (measured) 1.05; EcoLogits 1.0 |
-
-![OpenAI comparison](results/figures/openai_three_way.png)
-
-### Office tasks (section 11)
-
-| Task | Input / output tokens (central) | Token anchor | Joule/Oviedo >200B median | GPT-4o, EcoLogits adjusted | Adjusted range across GPT models |
-|---|---|---|---|---|---|
-| Email search | 3,137 / 60 | EnronQA (arXiv:2505.00263), top-5 retrieval | 0.32 Wh | 0.32 Wh | 0.035-1.05 Wh |
-| Email drafting | 516 / 170 | EcoLogits / Masley task examples | 0.30 Wh | 0.17 Wh | 0.018-0.54 Wh |
-| Meeting minutes (long meeting) | 14,830 / 496 | ELITR Minuting Corpus (AutoMin) | 3.57 Wh | 1.68 Wh | 0.18-5.44 Wh |
-| Document summary (10 pages) | 6,668 / 293 | Cohan et al. 2018 (arXiv/PubMed) | 1.64 Wh | 0.80 Wh | 0.088-2.61 Wh |
-| Long report | 1,000 / 8,660 | EcoLogits 5-page / long-document examples | 8.16 Wh | 6.27 Wh | 0.68-20.3 Wh |
-
-"EcoLogits adjusted" uses 192 GB GPUs at FP8 and counts input tokens at 1/8 of an output token (range 1/12-1/5).
-The lowest model is gpt-oss-20B and the highest GPT-5.5 / GPT-5.6 Sol (identical EcoLogits architectures) in every
-task: a ~30x spread. Adding 4,700 hidden reasoning tokens multiplies the email-search estimate by 79x and the
-long report by 1.5x.
-
-![Office tasks](results/figures/scenario_energy_by_model.png)
-
-### Internship vs updated token budgets (companion notebook)
-
-| Task | Output tokens, internship / updated | Energy ratio internship / updated (GPT-4o; Joule/Oviedo) |
-|---|---|---|
-| Email drafting | 180 / 170 | 1.04; 1.05 |
-| Document summary | 350 / 293 | 1.05; 1.14 |
-| Long report | 900 / 8,660 | 0.12; 0.18 |
-| Meeting, transcript as LLM output | 5,000 / 496 | 2.2; 1.08 |
-| Meeting, transcript as input (AMI summary out) | 428 / 496 | 0.45; 0.53 |
-
-![Cross-check](results/figures/scenario_token_comparison.png)
 
 ## Conventions and assumptions
 
@@ -166,7 +93,7 @@ Full source lists for each token anchor are in `cleer_data/scenario_anchors.json
 
 ## Licence
 
-Copyright 2026 The llm-inference-energy contributors.
+Copyright 2026 Caterina Doglioni, Alejandro Gallego Schmid, John Vass De Zomba, Celeste Troncone
 
 Except where noted, the contents of this repository (notebooks, `fetch_cleer_data.py`, documentation, the scenario and
 Joule/Oviedo input files, and the tables and figures in `results/`) are licensed under
@@ -180,12 +107,10 @@ non-commercial purposes, with attribution.
 
 Details per file are in `NOTICE` and `cleer_data/README.md`.
 
-## Creating the git repository
+## Declaration of use of generative AI for this project
 
-```bash
-cd llm-inference-energy
-git init -b main
-git add .
-git commit -m "Initial commit: LLM inference energy comparison notebooks"
-# git remote add origin <your-remote-url> && git push -u origin main
-```
+See aidecl.yml in the main folder. 
+
+## Energy impact of use of generative AI for this project
+
+According to the methodology of Oviedo et al, the combined sessions used for developing these notebooks required 3.3 kWh of inference energy (central estimate using median; range 0.44–9.3 kWh). 
