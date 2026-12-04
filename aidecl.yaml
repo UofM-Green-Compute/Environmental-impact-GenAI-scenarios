@@ -1,0 +1,28 @@
+schema_version: 1.0.0
+project:
+  name: 'Environmental impact of GenAI inference scenarios: literature comparisons'
+  repository: TBC
+  license: CC-BY-NC-4.0
+  version: 1.0.0
+  content_type: other
+ai_usage:
+  used: true
+  summary: AI tools were used to create the initial version of the notebook based on available repositories
+  level: moderate
+  scope:
+    code_generation: true
+    documentation: true
+  tools:
+    - name: Claude
+      type: assistant
+      hosting: cloud
+      purpose: >-
+        Generating initial notebooks and documentation, and sanity/cross-checks. Model used for planning: Opus 5.5.
+        Model used for execution: Sonnet 5.5. Model used for revision and cross-checks: Opus 5.5.
+  code_proportion:
+    ai_generated_percent: 30
+    ai_assisted_percent: 30
+    human_only_percent: 40
+declaration:
+  declared_by: Caterina Doglioni
+  date: '2026-12-04'
