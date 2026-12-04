@@ -1,0 +1,36 @@
+llm-inference-energy
+Copyright 2026 The llm-inference-energy contributors
+
+Licensing
+---------
+Except where stated below, all material in this repository (notebooks, the
+fetch_cleer_data.py script, documentation, cleer_data/scenario_anchors.json,
+cleer_data/oviedo_vendor.json, and the tables and figures under results/) is
+licensed under the Creative Commons Attribution-NonCommercial 4.0 International
+licence (CC BY-NC 4.0). See LICENSE or
+https://creativecommons.org/licenses/by-nc/4.0/
+
+Exception
+---------
+cleer_data/ecologits_vendor.json contains parameters transcribed from EcoLogits
+(https://github.com/mlco2/ecologits, commit ec1a73503616b83827305e2f89b9c5da0f65d177,
+v0.11.2). It remains under the Mozilla Public License 2.0, which requires the file
+to stay under MPL-2.0; see LICENSES/MPL-2.0.txt. No EcoLogits source code is
+included; section 8.1 of cleer_energy_calculator.ipynb reimplements the published
+EcoLogits methodology.
+
+Third-party data not included
+-----------------------------
+The CLEER data (Sustainable AI Group, https://github.com/sustainableaigroup/CLEER,
+commit 457c70e3f9a79d7af5770f16e5fd41bd4adaa46b) is licensed CC BY-NC 4.0 and is
+NOT redistributed here. fetch_cleer_data.py downloads it from the pinned commit and
+verifies its SHA-256 digests. The tables and figures under results/ contain values
+derived from the CLEER data; attribution: Sustainable AI Group, CLEER Dataset.
+
+Sources to cite
+---------------
+* Sustainable AI Group, CLEER Dataset, https://github.com/sustainableaigroup/CLEER
+* mlco2/GenAI Impact, EcoLogits, https://github.com/mlco2/ecologits
+* Oviedo et al., "Energy use of AI inference, efficiency pathways, and test-time
+  scaling", Joule (2026), doi:10.1016/j.joule.2026.102430, arXiv:2509.20241.
+  cleer_data/oviedo_vendor.json holds numerical values transcribed from this paper.
