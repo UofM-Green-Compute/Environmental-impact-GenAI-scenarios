@@ -62,10 +62,11 @@ uv run jupyter lab cleer_energy_calculator.ipynb
 
 On the first run uv installs Python 3.11 if needed, creates `.venv/` and installs the exact dependency versions pinned
 in `uv.lock`. With uv, prefix the other commands in this README with `uv run`, for example
-`uv run python fetch_cleer_data.py`. To run a notebook without opening Jupyter:
+`uv run python fetch_cleer_data.py`. To run a notebook without opening Jupyter (the executed copy, with outputs, is
+saved in `results/` and the original notebook is left unchanged):
 
 ```bash
-uv run jupyter nbconvert --to notebook --execute --inplace cleer_energy_calculator.ipynb
+uv run jupyter nbconvert --to notebook --execute --output-dir results cleer_energy_calculator.ipynb
 ```
 
 The CLEER data is not distributed with this repository (see Licence). The first code cell of the main notebook
