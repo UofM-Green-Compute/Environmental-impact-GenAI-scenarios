@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# notebook outputs written to the repository root (reference copies live in results/)
+/*.png
+/*.csv
+
+# CLEER data is downloaded by fetch_cleer_data.py, not redistributed
+auxiliary_data/models.json
+auxiliary_data/cleer-dashboard-data.csv
+auxiliary_data/meta.json
+auxiliary_data/schema.md
+auxiliary_data/PROVENANCE.txt
