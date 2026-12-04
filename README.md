@@ -20,7 +20,8 @@ All energies are full-facility (data-centre PUE included), in watt-hours (Wh).
 ├── fetch_cleer_data.py                   downloads the CLEER data from a pinned commit (SHA-256 verified)
 ├── auxiliary_data/                       EcoLogits, Joule/Oviedo and scenario inputs (CLEER files downloaded here)
 ├── results/                              generated tables and figures (empty in the repository)
-├── requirements.txt
+├── requirements.txt                      dependencies for pip
+├── pyproject.toml, uv.lock               the same dependencies for uv (exact versions pinned in uv.lock)
 ├── LICENSE                               CC BY-NC 4.0
 ├── LICENSES/MPL-2.0.txt                  licence of auxiliary_data/ecologits_vendor.json
 └── NOTICE                                licensing details and sources to cite
@@ -45,10 +46,26 @@ the section-11 ("updated") budgets. It executes the main notebook's code silentl
 
 ## Quick start
 
+With pip:
+
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 jupyter lab cleer_energy_calculator.ipynb
+```
+
+Or with [uv](https://docs.astral.sh/uv/getting-started/installation/), in one step:
+
+```bash
+uv run jupyter lab cleer_energy_calculator.ipynb
+```
+
+On the first run uv installs Python 3.11 if needed, creates `.venv/` and installs the exact dependency versions pinned
+in `uv.lock`. With uv, prefix the other commands in this README with `uv run`, for example
+`uv run python fetch_cleer_data.py`. To run a notebook without opening Jupyter:
+
+```bash
+uv run jupyter nbconvert --to notebook --execute --inplace cleer_energy_calculator.ipynb
 ```
 
 The CLEER data is not distributed with this repository (see Licence). The first code cell of the main notebook
