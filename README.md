@@ -19,8 +19,7 @@ All energies are full-facility (data-centre PUE included), in watt-hours (Wh).
 ├── scenario_crosscheck_internship.ipynb companion: internship vs updated token budgets
 ├── fetch_cleer_data.py                   downloads the CLEER data from a pinned commit (SHA-256 verified)
 ├── auxiliary_data/                       EcoLogits, Joule/Oviedo and scenario inputs (CLEER files downloaded here)
-├── results/                              snapshot of all generated tables
-│   └── figures/                          snapshot of all generated figures
+├── results/                              generated tables and figures (empty in the repository)
 ├── requirements.txt
 ├── LICENSE                               CC BY-NC 4.0
 ├── LICENSES/MPL-2.0.txt                  licence of auxiliary_data/ecologits_vendor.json
@@ -57,8 +56,8 @@ downloads the four CLEER files from commit `457c70e` of `sustainableaigroup/CLEE
 `python fetch_cleer_data.py` does the same from the command line. Internet access to `raw.githubusercontent.com` is
 needed once.
 
-Run all cells. Figures and tables are written to the repository root (but ignored by git); `results/` holds the reference
-snapshot produced from the committed code. The Monte Carlo is seeded, so a re-run will reproduces the snapshot.
+Run all cells. Figures and tables are written to `results/` (ignored by git). The Monte Carlo is seeded, so a re-run
+reproduces the same numbers.
 Tested with Python 3.11, numpy 2.4, pandas 2.3, matplotlib 3.11 and nbformat 5.11.
 
 ## Conventions and assumptions

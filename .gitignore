@@ -2,9 +2,9 @@
 __pycache__/
 .ipynb_checkpoints/
 
-# notebook outputs written to the repository root (reference copies live in results/)
-/*.png
-/*.csv
+# notebook outputs (tables and figures) are written to results/
+results/*
+!results/.gitkeep
 
 # CLEER data is downloaded by fetch_cleer_data.py, not redistributed
 auxiliary_data/models.json
