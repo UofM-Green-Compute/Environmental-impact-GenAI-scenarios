@@ -18,12 +18,12 @@ All energies are full-facility (data-centre PUE included), in watt-hours (Wh).
 ├── cleer_energy_calculator.ipynb        main notebook (sections 1-11)
 ├── scenario_crosscheck_internship.ipynb companion: internship vs updated token budgets
 ├── fetch_cleer_data.py                   downloads the CLEER data from a pinned commit (SHA-256 verified)
-├── cleer_data/                           EcoLogits, Joule/Oviedo and scenario inputs (CLEER files downloaded here)
+├── auxiliary_data/                       EcoLogits, Joule/Oviedo and scenario inputs (CLEER files downloaded here)
 ├── results/                              snapshot of all generated tables
 │   └── figures/                          snapshot of all generated figures
 ├── requirements.txt
 ├── LICENSE                               CC BY-NC 4.0
-├── LICENSES/MPL-2.0.txt                  licence of cleer_data/ecologits_vendor.json
+├── LICENSES/MPL-2.0.txt                  licence of auxiliary_data/ecologits_vendor.json
 └── NOTICE                                licensing details and sources to cite
 ```
 
@@ -42,7 +42,7 @@ All energies are full-facility (data-centre PUE included), in watt-hours (Wh).
 
 `scenario_crosscheck_internship.ipynb` compares an independent ("internship") set of office-task token budgets with
 the section-11 ("updated") budgets. It executes the main notebook's code silently, so it needs that notebook,
-`fetch_cleer_data.py` and `cleer_data/` in the same directory.
+`fetch_cleer_data.py` and `auxiliary_data/` in the same directory.
 
 ## Quick start
 
@@ -89,7 +89,7 @@ Tested with Python 3.11, numpy 2.4, pandas 2.3, matplotlib 3.11 and nbformat 5.1
 * EnronQA, arXiv:2505.00263. ELITR Minuting Corpus (LREC 2022). Cohan et al. (2018), NAACL.
   Gidiotis & Tsoumakas, arXiv:2004.06190. Zhu et al. (2020), arXiv:2004.02016 (AMI statistics).
 
-Full source lists for each token anchor are in `cleer_data/scenario_anchors.json`.
+Full source lists for each token anchor are in `auxiliary_data/scenario_anchors.json`.
 
 ## Licence
 
@@ -100,12 +100,12 @@ Joule/Oviedo input files, and the tables and figures in `results/`) are licensed
 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (`LICENSE`): reuse and adaptation are permitted for
 non-commercial purposes, with attribution.
 
-* `cleer_data/ecologits_vendor.json` holds parameters transcribed from EcoLogits and stays under the Mozilla Public
+* `auxiliary_data/ecologits_vendor.json` holds parameters transcribed from EcoLogits and stays under the Mozilla Public
   License 2.0 (`LICENSES/MPL-2.0.txt`), as MPL-2.0 requires.
 * The CLEER data (CC BY-NC 4.0, Sustainable AI Group) is not redistributed; it is downloaded by `fetch_cleer_data.py`.
   The tables and figures in `results/` contain values derived from it.
 
-Details per file are in `NOTICE` and `cleer_data/README.md`.
+Details per file are in `NOTICE` and `auxiliary_data/README.md`.
 
 ## Declaration of use of generative AI for this project
 

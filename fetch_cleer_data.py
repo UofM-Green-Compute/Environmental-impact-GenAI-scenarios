@@ -5,8 +5,8 @@ CC BY-NC 4.0 and is not redistributed in this repository. This script downloads 
 from a pinned commit and checks their SHA-256 digests, so every run uses exactly the release
 the analysis was built on.
 
-Usage:  python fetch_cleer_data.py            (writes into ./cleer_data)
-        from fetch_cleer_data import ensure_cleer_data; ensure_cleer_data("cleer_data")
+Usage:  python fetch_cleer_data.py            (writes into ./auxiliary_data)
+        from fetch_cleer_data import ensure_cleer_data; ensure_cleer_data("auxiliary_data")
 """
 import hashlib
 import os
@@ -33,7 +33,7 @@ def _sha256(path):
     return h.hexdigest()
 
 
-def ensure_cleer_data(data_dir="cleer_data", verbose=True):
+def ensure_cleer_data(data_dir="auxiliary_data", verbose=True):
     """Download any missing or modified CLEER file into data_dir and verify its SHA-256."""
     os.makedirs(data_dir, exist_ok=True)
     fetched = []
@@ -62,4 +62,4 @@ def ensure_cleer_data(data_dir="cleer_data", verbose=True):
 
 
 if __name__ == "__main__":
-    ensure_cleer_data(sys.argv[1] if len(sys.argv) > 1 else "cleer_data")
+    ensure_cleer_data(sys.argv[1] if len(sys.argv) > 1 else "auxiliary_data")
