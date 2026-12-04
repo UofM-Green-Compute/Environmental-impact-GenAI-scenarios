@@ -1,0 +1,452 @@
+{
+  "provenance": {
+    "source": "https://github.com/mlco2/ecologits",
+    "commit": "ec1a73503616b83827305e2f89b9c5da0f65d177",
+    "package_version": "0.11.2",
+    "license": "MPL-2.0"
+  },
+  "formula_constants": {
+    "GPU_ENERGY_ALPHA": 1.1665273170451914e-06,
+    "GPU_ENERGY_BETA": -0.011205921025579175,
+    "GPU_ENERGY_GAMMA": 4.052928146734005e-05,
+    "LATENCY_ALPHA": 0.0006785088094353663,
+    "LATENCY_BETA": 0.0003119310311688259,
+    "LATENCY_GAMMA": 0.019473717579473387,
+    "GPU_MEMORY": 80,
+    "MODEL_QUANTIZATION_BITS": 16,
+    "GPU_EMBODIED_IMPACT_GWP": 273,
+    "GPU_EMBODIED_IMPACT_ADPE": 0.00895,
+    "GPU_EMBODIED_IMPACT_PE": 3721,
+    "SERVER_GPUS": 8,
+    "SERVER_POWER": 1.2,
+    "SERVER_EMBODIED_IMPACT_GWP": 5700,
+    "SERVER_EMBODIED_IMPACT_ADPE": 0.37,
+    "SERVER_EMBODIED_IMPACT_PE": 70000,
+    "HARDWARE_LIFESPAN_S": 94608000,
+    "BATCH_SIZE": 64
+  },
+  "electricity_mix_usa": {
+    "adpe": 9.855e-08,
+    "pe": 9.6884,
+    "gwp": 0.3844,
+    "wue": 3.1321
+  },
+  "anthropic_provider_defaults": {
+    "datacenter_location": "USA",
+    "datacenter_pue": {
+      "min": 1.09,
+      "max": 1.14
+    },
+    "datacenter_wue": {
+      "min": 0.13,
+      "max": 0.999
+    }
+  },
+  "models": {
+    "claude-fable-5": {
+      "cleer_name": "Claude Fable 5",
+      "architecture": {
+        "type": "moe",
+        "parameters": {
+          "total": 1340,
+          "active": {
+            "min": 134,
+            "max": 400
+          }
+        }
+      }
+    },
+    "claude-opus-4-5-20251101": {
+      "cleer_name": "Claude Opus 4.5",
+      "architecture": {
+        "type": "moe",
+        "parameters": {
+          "total": 670,
+          "active": {
+            "min": 67,
+            "max": 200
+          }
+        }
+      }
+    },
+    "claude-opus-4-6": {
+      "cleer_name": "Claude Opus 4.6",
+      "architecture": {
+        "type": "moe",
+        "parameters": {
+          "total": 670,
+          "active": {
+            "min": 67,
+            "max": 200
+          }
+        }
+      }
+    },
+    "claude-opus-4-7": {
+      "cleer_name": "Claude Opus 4.7",
+      "architecture": {
+        "type": "moe",
+        "parameters": {
+          "total": 670,
+          "active": {
+            "min": 67,
+            "max": 200
+          }
+        }
+      }
+    },
+    "claude-opus-4-8": {
+      "cleer_name": "Claude Opus 4.8",
+      "architecture": {
+        "type": "moe",
+        "parameters": {
+          "total": 670,
+          "active": {
+            "min": 67,
+            "max": 200
+          }
+        }
+      }
+    },
+    "claude-opus-5": {
+      "cleer_name": "Claude Opus 5",
+      "architecture": {
+        "type": "moe",
+        "parameters": {
+          "total": 670,
+          "active": {
+            "min": 67,
+            "max": 200
+          }
+        }
+      }
+    },
+    "claude-sonnet-4-6": {
+      "cleer_name": "Claude Sonnet 4.6",
+      "architecture": {
+        "type": "moe",
+        "parameters": {
+          "total": 440,
+          "active": {
+            "min": 44,
+            "max": 132
+          }
+        }
+      }
+    },
+    "claude-sonnet-5": {
+      "cleer_name": "Claude Sonnet 5",
+      "architecture": {
+        "type": "moe",
+        "parameters": {
+          "total": 293,
+          "active": {
+            "min": 29,
+            "max": 88
+          }
+        }
+      }
+    },
+    "claude-haiku-4-5-20251001": {
+      "cleer_name": "Claude Haiku 4.5",
+      "architecture": {
+        "type": "dense",
+        "parameters": {
+          "min": 10,
+          "max": 35
+        }
+      }
+    }
+  },
+  "benchmark_anchor": {
+    "name": "coding/agent session",
+    "output_tokens": 100000,
+    "source": "third-party calculators built on EcoLogits (Andy Masley footprint calculator; Definition AI footprint calculator), not an EcoLogits-native unit"
+  },
+  "models_openai_closed": {
+    "gpt-4o": {
+      "cleer_name": "GPT-4o",
+      "architecture": {
+        "type": "moe",
+        "parameters": {
+          "total": 440,
+          "active": {
+            "min": 44,
+            "max": 132
+          }
+        }
+      },
+      "warnings": [
+        "model-arch-not-released",
+        "model-arch-multimodal"
+      ]
+    },
+    "gpt-4.1": {
+      "cleer_name": "GPT-4.1",
+      "architecture": {
+        "type": "moe",
+        "parameters": {
+          "total": 352,
+          "active": {
+            "min": 35,
+            "max": 106
+          }
+        }
+      },
+      "warnings": [
+        "model-arch-not-released",
+        "model-arch-multimodal"
+      ]
+    },
+    "gpt-4.1-mini": {
+      "cleer_name": "GPT-4.1 mini",
+      "architecture": {
+        "type": "dense",
+        "parameters": {
+          "min": 40,
+          "max": 112
+        }
+      },
+      "warnings": [
+        "model-arch-not-released",
+        "model-arch-multimodal"
+      ]
+    },
+    "gpt-5": {
+      "cleer_name": "GPT-5",
+      "architecture": {
+        "type": "moe",
+        "parameters": {
+          "total": 300,
+          "active": {
+            "min": 30,
+            "max": 90
+          }
+        }
+      },
+      "warnings": [
+        "model-arch-not-released",
+        "model-arch-multimodal"
+      ]
+    },
+    "gpt-5-mini": {
+      "cleer_name": "GPT-5 mini",
+      "architecture": {
+        "type": "dense",
+        "parameters": {
+          "min": 25,
+          "max": 70
+        }
+      },
+      "warnings": [
+        "model-arch-not-released",
+        "model-arch-multimodal"
+      ]
+    },
+    "gpt-5-nano": {
+      "cleer_name": "GPT-5 nano",
+      "architecture": {
+        "type": "dense",
+        "parameters": {
+          "min": 5,
+          "max": 18.5
+        }
+      },
+      "warnings": [
+        "model-arch-not-released",
+        "model-arch-multimodal"
+      ]
+    },
+    "gpt-5.1": {
+      "cleer_name": "GPT-5.1",
+      "architecture": {
+        "type": "moe",
+        "parameters": {
+          "total": 300,
+          "active": {
+            "min": 30,
+            "max": 90
+          }
+        }
+      },
+      "warnings": [
+        "model-arch-not-released",
+        "model-arch-multimodal"
+      ]
+    },
+    "gpt-5.2": {
+      "cleer_name": "GPT-5.2",
+      "architecture": {
+        "type": "moe",
+        "parameters": {
+          "total": 420,
+          "active": {
+            "min": 42,
+            "max": 126
+          }
+        }
+      },
+      "warnings": [
+        "model-arch-not-released",
+        "model-arch-multimodal"
+      ]
+    },
+    "gpt-5.4": {
+      "cleer_name": "GPT-5.4",
+      "architecture": {
+        "type": "moe",
+        "parameters": {
+          "total": 450,
+          "active": {
+            "min": 45,
+            "max": 150
+          }
+        }
+      },
+      "warnings": [
+        "model-arch-not-released",
+        "model-arch-multimodal"
+      ]
+    },
+    "gpt-5.4-mini": {
+      "cleer_name": "GPT-5.4 mini",
+      "architecture": {
+        "type": "dense",
+        "parameters": {
+          "min": 56,
+          "max": 158
+        }
+      },
+      "warnings": [
+        "model-arch-not-released",
+        "model-arch-multimodal"
+      ]
+    },
+    "gpt-5.4-nano": {
+      "cleer_name": "GPT-5.4 nano",
+      "architecture": {
+        "type": "dense",
+        "parameters": {
+          "min": 15,
+          "max": 58
+        }
+      },
+      "warnings": [
+        "model-arch-not-released",
+        "model-arch-multimodal"
+      ]
+    },
+    "gpt-5.5": {
+      "cleer_name": "GPT-5.5",
+      "architecture": {
+        "type": "moe",
+        "parameters": {
+          "total": 900,
+          "active": {
+            "min": 90,
+            "max": 300
+          }
+        }
+      },
+      "warnings": [
+        "model-arch-not-released",
+        "model-arch-multimodal"
+      ]
+    },
+    "gpt-5.6-luna": {
+      "cleer_name": "GPT-5.6 Luna",
+      "architecture": {
+        "type": "moe",
+        "parameters": {
+          "total": 180,
+          "active": {
+            "min": 18,
+            "max": 60
+          }
+        }
+      },
+      "warnings": [
+        "model-arch-not-released",
+        "model-arch-multimodal"
+      ]
+    },
+    "gpt-5.6-sol": {
+      "cleer_name": "GPT-5.6 Sol",
+      "architecture": {
+        "type": "moe",
+        "parameters": {
+          "total": 900,
+          "active": {
+            "min": 90,
+            "max": 300
+          }
+        }
+      },
+      "warnings": [
+        "model-arch-not-released",
+        "model-arch-multimodal"
+      ]
+    },
+    "gpt-5.6-terra": {
+      "cleer_name": "GPT-5.6 Terra",
+      "architecture": {
+        "type": "moe",
+        "parameters": {
+          "total": 450,
+          "active": {
+            "min": 45,
+            "max": 150
+          }
+        }
+      },
+      "warnings": [
+        "model-arch-not-released",
+        "model-arch-multimodal"
+      ]
+    }
+  },
+  "models_openai_open": {
+    "openai/gpt-oss-120b": {
+      "cleer_name": "GPT-OSS-120B",
+      "architecture": {
+        "type": "moe",
+        "parameters": {
+          "total": 117,
+          "active": 5.1
+        }
+      },
+      "warnings": null
+    },
+    "openai/gpt-oss-20b": {
+      "cleer_name": "GPT-OSS-20B",
+      "architecture": {
+        "type": "moe",
+        "parameters": {
+          "total": 21,
+          "active": 3.6
+        }
+      },
+      "warnings": null
+    }
+  },
+  "openai_provider_defaults": {
+    "datacenter_location": "USA",
+    "datacenter_pue": 1.2,
+    "datacenter_wue": 0.569
+  },
+  "huggingface_provider_defaults": {
+    "datacenter_location": "USA",
+    "datacenter_pue": {
+      "min": 1.09,
+      "max": 1.14
+    },
+    "datacenter_wue": {
+      "min": 0.13,
+      "max": 0.99
+    }
+  },
+  "unmatched_cleer_openai": {
+    "GPT-4.1 nano": "no EcoLogits entry",
+    "GPT-5.3": "EcoLogits lists only gpt-5.3-codex"
+  }
+}
