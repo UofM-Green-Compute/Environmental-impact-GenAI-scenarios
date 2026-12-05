@@ -1,24 +1,27 @@
 # LLM inference energy: CLEER, EcoLogits and Joule/Oviedo compared
 
-Reproducible Jupyter notebooks that compare three published ways of estimating the energy used by large-language-model
-inference, for Anthropic Claude and OpenAI GPT models and for five office tasks:
+This repository contains Jupyter notebooks that compare three published ways of estimating the energy used by GenAI / large-language-model
+inference, with examples for Anthropic Claude and OpenAI GPT models, considering different scenarios in terms of office tasks. 
+The papers used are: 
 
 | Method | Link | Unit | What it is |
 |---|---|---|---|
-| **CLEER** (Sustainable AI Group, release 2026-09-09) | <https://cleerdash.sustainableaigroup.com/> | energy per *session* | Published per-model figures for 6 workloads (chat/agentic x light/typical/heavy). Per-token intensities and token counts are not published. |
-| **EcoLogits** v0.11.2 | <https://ecologits.ai/latest/> | energy per *request* | Bottom-up model: total parameters set the GPU count, active parameters set energy per output token. Re-implemented here. |
+| **CLEER** (Sustainable AI Group, release 2026-09-09) | <https://cleerdash.sustainableaigroup.com/> | energy per *session* | Published per-model figures for 6 workloads (chat/agentic x light/typical/heavy). Querying per-token intensities and token counts are not published. |
+| **EcoLogits** v0.11.2 | <https://ecologits.ai/latest/> | energy per *request* | Bottom-up model: total parameters determine how many GPUs are used, and active parameters determine energy per output token. Methods re-implemented here. |
 | **Joule/Oviedo et al. 2026** | <https://www.cell.com/joule/fulltext/S2542-4351(26)00114-5> | energy per *query* | Throughput-based Monte Carlo (PUE x node power x tokens / measured tokens-per-second) for >200B open models. Reproduced here. |
 
-All energies are full-facility (data-centre PUE included), in watt-hours (Wh).
+All energies obtained include the data-centre PUE (Power Usage Efficiency, the total energy use over the energy use for the compute, in this case the GPUs), and are expressed in watt-hours (Wh).
+
+Part of this work is based on the EPSRC summer internship by Celeste Troncone based on **Joule/Oviedo et al. 2026**, [insert funding acknowledgments].  
 
 ## Repository contents
 
 ```
 .
-├── cleer_energy_calculator.ipynb        main notebook (sections 1-11)
-├── scenario_crosscheck_internship.ipynb companion: internship vs updated token budgets
+├── cleer_energy_calculator.ipynb        main notebook (sections 1-11 described below)
+├── scenario_crosscheck_internship.ipynb companion: internship results vs updated token budgets
 ├── fetch_cleer_data.py                   downloads the CLEER data from a pinned commit (SHA-256 verified)
-├── auxiliary_data/                       EcoLogits, Joule/Oviedo and scenario inputs (CLEER files downloaded here)
+├── auxiliary_data/                       EcoLogits, Joule/Oviedo and scenario inputs (CLEER files also downloaded here)
 ├── results/                              generated tables and figures (empty in the repository)
 ├── requirements.txt                      dependencies for pip
 ├── pyproject.toml, uv.lock               the same dependencies for uv (exact versions pinned in uv.lock)
@@ -31,18 +34,17 @@ All energies are full-facility (data-centre PUE included), in watt-hours (Wh).
 
 1. Sections 1-7: load and check the CLEER release (52 models x 6 workloads), look up session energy, report
    estimation basis and confidence, and plot energy by model, by component and by workload tier.
-2. Section 8: Claude three-way comparison at a matched 100,000-output-token agentic session
+2. Section 8: Claude three-way comparison for a matched 100,000-output-token agentic session
    (8.1 EcoLogits reimplementation, 8.2 Joule/Oviedo reproduction, 8.6 validation against GPU measurements of open
    models, 8.7 hardware sensitivity, 8.9 token caveat).
-3. Section 9: summary of the Claude comparison.
+3. Section 9: plotting summary of the Claude comparison.
 4. Section 10: the same comparison for 17 OpenAI models, including a batch-size check against CLEER's direct
-   measurements of gpt-oss.
-5. Section 11: five office tasks (email search, email drafting, meeting minutes, 10-page summary, long report) with
-   literature-anchored token budgets, for every GPT model.
+   measurements of gpt-oss (open weights model).
+5. Section 11: five common office tasks (email search, email drafting, meeting minutes, 10-page summary, long report) with
+   literature-anchored token budgets, for the GPT models, according to the three methodologies.
 
-`scenario_crosscheck_internship.ipynb` compares an independent ("internship") set of office-task token budgets with
-the section-11 ("updated") budgets. It executes the main notebook's code silently, so it needs that notebook,
-`fetch_cleer_data.py` and `auxiliary_data/` in the same directory.
+`scenario_crosscheck_internship.ipynb` compares the set of office-task token budgets obtained during the internship with the section-11 ("updated") budgets. Since it executes the main notebook's code, it needs to be in the same directory as that notebook,
+`fetch_cleer_data.py` and `auxiliary_data/`. It also contains some explanation to reconcile the ones where there is no agreement. 
 
 ## Quick start
 
