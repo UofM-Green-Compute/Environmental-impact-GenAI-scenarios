@@ -153,4 +153,4 @@ See aidecl.yml in the main folder.
 
 ## Energy impact of use of generative AI for this project
 
-According to the methodology of Oviedo et al, the combined sessions used for developing these notebooks required 3.3 kWh of inference energy (central estimate using median; range 0.44–9.3 kWh). 
+According to the methodology of Oviedo et al, the combined sessions used for developing these notebooks over the course of two months required 7.5 kWh of inference energy (central estimate using median; range 0.95–91.2 kWh). As shown in the notebooks themselves, this is an underestimate as agentic sessions are not dominated by output tokens but by input tokens, and this is an assumption that is made in the paper describing the methodology. 
