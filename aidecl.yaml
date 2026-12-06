@@ -1,13 +1,13 @@
 schema_version: 1.0.0
 project:
   name: 'Environmental impact of GenAI inference scenarios: literature comparisons'
-  repository: TBC
+  repository: https://github.com/UofM-Green-Compute/Environmental-impact-GenAI-scenarios/
   license: CC-BY-NC-4.0
   version: 1.0.0
   content_type: other
 ai_usage:
   used: true
-  summary: AI tools were used to create the initial version of the notebook based on available repositories
+  summary: AI tools were used to create the initial versions of the notebooks included, based on available open-source repositories cited
   level: moderate
   scope:
     code_generation: true
@@ -21,8 +21,8 @@ ai_usage:
         Model used for execution: Sonnet 5.5. Model used for revision and cross-checks: Opus 5.5.
   code_proportion:
     ai_generated_percent: 30
-    ai_assisted_percent: 30
-    human_only_percent: 40
+    ai_assisted_percent: 40
+    human_only_percent: 30
 declaration:
   declared_by: Caterina Doglioni
-  date: '2026-12-04'
+  date: '2026-12-06'
