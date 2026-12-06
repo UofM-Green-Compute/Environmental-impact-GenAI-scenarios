@@ -1,0 +1,36 @@
+source,task,model,reference_len,llm_len,unit,ratio
+arXiv:2507.05123 Table 16,summary (CNN/DM),gemma-7b-it,52.0,53.584,words,1.03
+arXiv:2507.05123 Table 16,summary (NewsRoom),gemma-7b-it,26.0,27.672,words,1.06
+arXiv:2507.05123 Table 16,summary (SAMSum),gemma-7b-it,22.0,44.722,words,2.03
+arXiv:2507.05123 Table 16,summary (ArXiv),gemma-7b-it,220.0,143.31,words,0.65
+arXiv:2507.05123 Table 16,summary (CNN/DM),Llama-2-7b-chat,52.0,83.456,words,1.6
+arXiv:2507.05123 Table 16,summary (NewsRoom),Llama-2-7b-chat,26.0,56.8,words,2.18
+arXiv:2507.05123 Table 16,summary (SAMSum),Llama-2-7b-chat,22.0,47.534,words,2.16
+arXiv:2507.05123 Table 16,summary (ArXiv),Llama-2-7b-chat,220.0,289.3575,words,1.32
+arXiv:2507.05123 Table 16,summary (CNN/DM),Llama-2-13b-chat,52.0,65.706,words,1.26
+arXiv:2507.05123 Table 16,summary (NewsRoom),Llama-2-13b-chat,26.0,47.67,words,1.83
+arXiv:2507.05123 Table 16,summary (SAMSum),Llama-2-13b-chat,22.0,39.308,words,1.79
+arXiv:2507.05123 Table 16,summary (ArXiv),Llama-2-13b-chat,220.0,208.825,words,0.95
+arXiv:2507.05123 Table 16,summary (CNN/DM),Llama-2-70b-chat,52.0,71.864,words,1.38
+arXiv:2507.05123 Table 16,summary (NewsRoom),Llama-2-70b-chat,26.0,44.832,words,1.72
+arXiv:2507.05123 Table 16,summary (SAMSum),Llama-2-70b-chat,22.0,40.45,words,1.84
+arXiv:2507.05123 Table 16,summary (ArXiv),Llama-2-70b-chat,220.0,200.4975,words,0.91
+arXiv:2507.05123 Table 16,summary (CNN/DM),Mistral-7B-Instruct-v0.1,52.0,108.056,words,2.08
+arXiv:2507.05123 Table 16,summary (NewsRoom),Mistral-7B-Instruct-v0.1,26.0,60.46,words,2.33
+arXiv:2507.05123 Table 16,summary (SAMSum),Mistral-7B-Instruct-v0.1,22.0,48.098,words,2.19
+arXiv:2507.05123 Table 16,summary (ArXiv),Mistral-7B-Instruct-v0.1,220.0,168.57,words,0.77
+arXiv:2507.05123 Table 16,summary (CNN/DM),Mixtral-8x7B-Instruct-v0.1,52.0,83.704,words,1.61
+arXiv:2507.05123 Table 16,summary (NewsRoom),Mixtral-8x7B-Instruct-v0.1,26.0,45.07,words,1.73
+arXiv:2507.05123 Table 16,summary (SAMSum),Mixtral-8x7B-Instruct-v0.1,22.0,46.528,words,2.11
+arXiv:2507.05123 Table 16,summary (ArXiv),Mixtral-8x7B-Instruct-v0.1,220.0,204.71,words,0.93
+arXiv:2506.08686 Table 2,QA answer (DOLLY),GPT-3.5-turbo,68.3,78.2,tokens,1.14
+arXiv:2506.08686 Table 2,QA answer (GOOAQ),GPT-3.5-turbo,27.4,63.1,tokens,2.3
+arXiv:2506.08686 Table 2,QA answer (MS-MARCO),GPT-3.5-turbo,22.8,40.3,tokens,1.77
+arXiv:2506.08686 Table 2,QA answer (NARRATIVEQA),GPT-3.5-turbo,7.1,23.4,tokens,3.3
+arXiv:2506.08686 Table 2,QA answer (TWEETQA),GPT-3.5-turbo,4.0,12.7,tokens,3.18
+arXiv:2506.08686 Table 2,QA answer (DOLLY),GPT-4o-mini,68.3,123.3,tokens,1.81
+arXiv:2506.08686 Table 2,QA answer (GOOAQ),GPT-4o-mini,27.4,142.3,tokens,5.19
+arXiv:2506.08686 Table 2,QA answer (MS-MARCO),GPT-4o-mini,22.8,127.8,tokens,5.61
+arXiv:2506.08686 Table 2,QA answer (NARRATIVEQA),GPT-4o-mini,7.1,44.7,tokens,6.3
+arXiv:2506.08686 Table 2,QA answer (TWEETQA),GPT-4o-mini,4.0,22.8,tokens,5.7
+arXiv:2601.15556 A.1,research abstract,LLM-generated (study's model),189.233,175.04,tokens,0.92

@@ -21,8 +21,14 @@ environment, licences and this README are shared.
 
 ```
 .
-├── comparisons-cleer-2026-09/              comparison using the CLEER release of 2026-09-09
-│   ├── cleer_energy_calculator.ipynb        main notebook (sections 1-11 described below)
+```
+├── comparisons-cleer-v1.1.0/               2026 GPT models, seven workloads, CLEER release 1.1.0
+│   ├── gpt2026_three_methods_office_tasks.ipynb
+│   ├── fetch_cleer_data.py                 downloads CLEER release 1.1.0 (commit ed242ea, SHA-256 verified)
+│   ├── auxiliary_data/
+│   └── results/
+├── comparisons-cleer-v1.1.0/              comparison using the CLEER release of 2026-09-09
+│   ├── cleer_energy_calculator.ipynb        earlier cross-check notebook 
 │   ├── scenario_crosscheck_internship.ipynb companion: internship results vs updated token budgets
 │   ├── fetch_cleer_data.py                   downloads the CLEER data from a pinned commit (SHA-256 verified)
 │   ├── auxiliary_data/                       EcoLogits, Joule/Oviedo and scenario inputs (CLEER files also downloaded here)
@@ -36,7 +42,7 @@ environment, licences and this README are shared.
 
 ### comparisons-cleer-2026-09
 
-`cleer_energy_calculator.ipynb`:
+The notebook `cleer_energy_calculator.ipynb` uses CLEER (release 1.1.0), :
 
 1. Sections 1-7: load and check the CLEER release (52 models x 6 workloads), look up session energy, report
    estimation basis and confidence, and plot energy by model, by component and by workload tier.
@@ -49,19 +55,25 @@ environment, licences and this README are shared.
 5. Section 11: five common office tasks (email search, email drafting, meeting minutes, 10-page summary, long report) with
    literature-anchored token budgets, for the GPT models, according to the three methodologies.
 
-`scenario_crosscheck_internship.ipynb` compares the set of office-task token budgets obtained during the internship with the section-11 ("updated") budgets. Since it executes the main notebook's code, it needs to be in the same directory as that notebook,
+The notebook `scenario_crosscheck_internship.ipynb` compares the set of office-task token budgets obtained during the internship with the section-11 ("updated") budgets. Since it executes the main notebook's code, it needs to be in the same directory as that notebook,
 `fetch_cleer_data.py` and `auxiliary_data/`. It also contains some explanation to reconcile the ones where there is no agreement. 
+
+### comparisons-cleer-v1.1.0
+
+The notebook `gpt2026_three_methods_office_tasks.ipynb` applies CLEER (release 1.1.0), EcoLogits and Joule/Oviedo, once each, to the eight GPT models released in 2026 and seven workloads:  five office tasks, a long-form summary benchmark from Jegham et al. 2025, and one agentic coding session sized from Hausfather 2026, with a first attempt at uncertainties.
+
+For a detailed description, see `comparisons-cleer-v1.1.0/README.md`.
 
 ## Quick start
 
 Run the notebooks from inside their comparison folder, since they use paths relative to it.
 
-With pip:
+Example for the first notebook (change to the name of the notebook you want to run), with pip:
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cd comparisons-cleer-2026-09
+cd comparisons-cleer-v1.1.0
 jupyter lab cleer_energy_calculator.ipynb
 ```
 
@@ -86,8 +98,7 @@ downloads the four CLEER files from commit `457c70e` of `sustainableaigroup/CLEE
 `python fetch_cleer_data.py` does the same from the command line. Internet access to `raw.githubusercontent.com` is
 needed once.
 
-Run all cells. Figures and tables are written to `results/` (ignored by git). The Monte Carlo is seeded, so a re-run
-reproduces the same numbers.
+You should be able to all cells. Figures and tables are written to `results/` (ignored by git). The Monte Carlo is seeded, so a re-run reproduces the same numbers.
 Tested with Python 3.11, numpy 2.4, pandas 2.3, matplotlib 3.11 and nbformat 5.11.
 
 ## Conventions and assumptions
@@ -118,7 +129,7 @@ Tested with Python 3.11, numpy 2.4, pandas 2.3, matplotlib 3.11 and nbformat 5.1
 * EnronQA, arXiv:2505.00263. ELITR Minuting Corpus (LREC 2022). Cohan et al. (2018), NAACL.
   Gidiotis & Tsoumakas, arXiv:2004.06190. Zhu et al. (2020), arXiv:2004.02016 (AMI statistics).
 
-Full source lists for each token anchor are in `comparisons-cleer-2026-09/auxiliary_data/scenario_anchors.json`.
+Full source lists for each token anchor are in `comparisons-cleer-v1.1.0/auxiliary_data/scenario_anchors.json`.
 
 ## Licence
 

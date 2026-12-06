@@ -1,0 +1,106 @@
+{
+  "tokens_per_word": 1.33,
+  "chars_per_token": 4.0,
+  "conversion_note": "1.33 tokens/word (0.75 words/token) and 4 characters/token are the usual English rules of thumb for GPT tokenizers; real tokenizers differ by roughly +/-15%.",
+  "scenarios": {
+    "Email search": {
+      "description": "Find an answer in an inbox: retrieve emails, answer in one or two sentences (RAG).",
+      "input_tokens": {
+        "low": 1700,
+        "central": 3137,
+        "high": 5974
+      },
+      "output_tokens": {
+        "low": 30,
+        "central": 60,
+        "high": 170
+      },
+      "sources": [
+        "EnronQA (Ryan et al. 2025, arXiv:2505.00263): mean email 2,269.69 chars, median 1,664",
+        "Top-k = 5 retrieved emails, one-sentence answers (arXiv:2610.02627, EnronQA setup)",
+        "Measured RAG cost ~1,700 tokens per EnronQA question (github.com/rayan-boussouda/RAG-ANALYSE) -> low input",
+        "High: top-10 at mean length; output high = EcoLogits 'short email' (170)"
+      ]
+    },
+    "Email drafting": {
+      "description": "Draft a reply to one email from a short instruction.",
+      "input_tokens": {
+        "low": 100,
+        "central": 516,
+        "high": 1802
+      },
+      "output_tokens": {
+        "low": 100,
+        "central": 170,
+        "high": 400
+      },
+      "sources": [
+        "Output: EcoLogits benchmark tasks as used by Masley's calculator: short email 170, chatbot reply 400 output tokens",
+        "Input: instruction (~100 tokens) + replied-to email at EnronQA median length; high = 3-email thread at mean length"
+      ]
+    },
+    "Meeting minutes (long meeting)": {
+      "description": "Turn a long meeting transcript into minutes.",
+      "input_words": {
+        "low": 7066,
+        "central": 11000,
+        "high": 15000
+      },
+      "prompt_tokens": 200,
+      "output_words": {
+        "low": 279,
+        "central": 373,
+        "high": 830
+      },
+      "sources": [
+        "ELITR Minuting Corpus / AutoMin (Nedoluzhko et al. 2022; Ghosal et al. 2021): English transcripts 7,066-7,101 words (sd 3,851), minutes 373 words (sd 457), average minute 278.5 words",
+        "Central = mean + 1 sd (a long meeting), high = mean + 2 sd (about 2 hours); output high = mean + 1 sd"
+      ]
+    },
+    "Document summary (10 pages)": {
+      "description": "Summarise a ~10-page document.",
+      "input_words": {
+        "low": 3016,
+        "central": 4938,
+        "high": 6913
+      },
+      "prompt_tokens": 100,
+      "output_words": {
+        "low": 203,
+        "central": 220,
+        "high": 292
+      },
+      "sources": [
+        "Cohan et al. 2018 (NAACL): arXiv papers 4,938 words / 220-word abstracts; PubMed 3,016 / 203",
+        "arXiv full-text count 6,913 / 292 words (Gidiotis & Tsoumakas 2020, arXiv:2004.06190)"
+      ]
+    },
+    "Long report (output-dominated)": {
+      "description": "Generate a long report from a short brief.",
+      "input_tokens": {
+        "low": 500,
+        "central": 1000,
+        "high": 2000
+      },
+      "output_tokens": {
+        "low": 5000,
+        "central": 8660,
+        "high": 15000
+      },
+      "sources": [
+        "Output: EcoLogits benchmark tasks as used by Masley's calculator: 5-page report 5,000, long document 15,000 output tokens; central = geometric mean",
+        "Input (brief + outline) is an assumption, not a literature anchor"
+      ]
+    }
+  },
+  "reasoning_sensitivity": {
+    "extra_output_tokens": 4700,
+    "source": "Joule/Oviedo et al.: test-time-scaling median ~5,000 output tokens vs 300 for a traditional query"
+  },
+  "input_weight": {
+    "central": 0.125,
+    "low": 0.08333333333333333,
+    "high": 0.2,
+    "source": "Energy of one input (prefill) token relative to one output token, project convention (session-energy-footprint constants)"
+  }
+}

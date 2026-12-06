@@ -1,0 +1,156 @@
+{
+  "provenance": {
+    "citation": "Oviedo et al., \"Energy use of AI inference, efficiency pathways, and test-time scaling\", Joule (Cell Press), 2026",
+    "doi": "10.1016/j.joule.2026.102430",
+    "arxiv": "2509.20241",
+    "reproduction_note": "Monte Carlo reproduction and harmonization (host+idle uplift factor) carried out in an earlier session of this project; re-validated here against the paper's own headline numbers (Table 1 / abstract) before being extended to a longer output-token regime."
+  },
+  "equation": "E = PUE * P_node * L_out / (3.6 * TPS(L_in, L_out))  [Wh per query]",
+  "tps_benchmark_points_lin_lout_tps": {
+    "Llama 3.1 405B": [
+      [
+        500,
+        2000,
+        2050
+      ],
+      [
+        5000,
+        500,
+        480
+      ],
+      [
+        128,
+        128,
+        3732.4
+      ],
+      [
+        128,
+        2048,
+        4572.23
+      ],
+      [
+        128,
+        4096,
+        2911.42
+      ],
+      [
+        500,
+        2000,
+        3661.85
+      ],
+      [
+        1000,
+        1000,
+        2963.36
+      ],
+      [
+        1000,
+        2000,
+        3253.17
+      ],
+      [
+        1024,
+        2048,
+        3089.16
+      ],
+      [
+        2048,
+        128,
+        448.89
+      ],
+      [
+        2048,
+        2048,
+        2139.94
+      ],
+      [
+        5000,
+        500,
+        579.14
+      ],
+      [
+        20000,
+        2000,
+        370.26
+      ]
+    ],
+    "DeepSeek-R1": [
+      [
+        1024,
+        1024,
+        886.0
+      ],
+      [
+        500,
+        2000,
+        1300.0
+      ],
+      [
+        5000,
+        500,
+        378.0
+      ]
+    ],
+    "Nemotron Ultra 253B": [
+      [
+        500,
+        2000,
+        5200.0
+      ],
+      [
+        5000,
+        500,
+        720.0
+      ],
+      [
+        500,
+        128,
+        7530.0
+      ]
+    ]
+  },
+  "node_config_pmax_kw_tp": {
+    "Llama 3.1 405B": [
+      10.2,
+      8
+    ],
+    "DeepSeek-R1": [
+      12.5,
+      10
+    ],
+    "Nemotron Ultra 253B": [
+      10.2,
+      8
+    ]
+  },
+  "priors": {
+    "PUE_p5_p95": [
+      1.05,
+      1.4
+    ],
+    "Pnode_frac_of_pmax_p5_p95": [
+      0.4,
+      0.9
+    ],
+    "Lin_fixed": 500
+  },
+  "pooled_baseline_models": [
+    "Llama 3.1 405B",
+    "DeepSeek-R1",
+    "Nemotron Ultra 253B"
+  ],
+  "harmonization": {
+    "host_idle_uplift_factor": 1.15,
+    "note": "Oviedo's native boundary is accelerator x PUE only (no separate host/idle term). This factor (derived in an earlier session of this project from the Google fleet power breakdown: accelerator 58%, host CPU/DRAM 25%, idle 8%, PUE/other 9%) brings it onto the same full-facility boundary as CLEER and EcoLogits, both of which include host+idle explicitly."
+  },
+  "validated_reproduction_check": {
+    "traditional_300tok_Wh": {
+      "reproduction": 0.294,
+      "paper": 0.31
+    },
+    "test_time_5000tok_Wh": {
+      "reproduction": 3.512,
+      "paper": 3.91
+    }
+  }
+}
