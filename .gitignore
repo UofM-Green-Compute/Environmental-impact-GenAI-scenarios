@@ -2,13 +2,13 @@
 __pycache__/
 .ipynb_checkpoints/
 
-# notebook outputs (tables and figures) are written to results/
-results/*
-!results/.gitkeep
+# notebook outputs (tables and figures) are written to each comparison folder's results/
+**/results/*
+!**/results/.gitkeep
 
 # CLEER data is downloaded by fetch_cleer_data.py, not redistributed
-auxiliary_data/models.json
-auxiliary_data/cleer-dashboard-data.csv
-auxiliary_data/meta.json
-auxiliary_data/schema.md
-auxiliary_data/PROVENANCE.txt
+**/auxiliary_data/models.json
+**/auxiliary_data/cleer-dashboard-data.csv
+**/auxiliary_data/meta.json
+**/auxiliary_data/schema.md
+**/auxiliary_data/PROVENANCE.txt

@@ -16,19 +16,25 @@ Part of this work is based on the EPSRC summer internship by Celeste Troncone ba
 
 ## Repository contents
 
+Each comparison lives in its own self-contained folder, named after the CLEER release it uses. The Python
+environment, licences and this README are shared.
+
 ```
 .
-├── cleer_energy_calculator.ipynb        main notebook (sections 1-11 described below)
-├── scenario_crosscheck_internship.ipynb companion: internship results vs updated token budgets
-├── fetch_cleer_data.py                   downloads the CLEER data from a pinned commit (SHA-256 verified)
-├── auxiliary_data/                       EcoLogits, Joule/Oviedo and scenario inputs (CLEER files also downloaded here)
-├── results/                              generated tables and figures (empty in the repository)
-├── requirements.txt                      dependencies for pip
-├── pyproject.toml, uv.lock               the same dependencies for uv (exact versions pinned in uv.lock)
-├── LICENSE                               CC BY-NC 4.0
-├── LICENSES/MPL-2.0.txt                  licence of auxiliary_data/ecologits_vendor.json
-└── NOTICE                                licensing details and sources to cite
+├── comparisons-cleer-2026-09/              comparison using the CLEER release of 2026-09-09
+│   ├── cleer_energy_calculator.ipynb        main notebook (sections 1-11 described below)
+│   ├── scenario_crosscheck_internship.ipynb companion: internship results vs updated token budgets
+│   ├── fetch_cleer_data.py                   downloads the CLEER data from a pinned commit (SHA-256 verified)
+│   ├── auxiliary_data/                       EcoLogits, Joule/Oviedo and scenario inputs (CLEER files also downloaded here)
+│   └── results/                              generated tables and figures (empty in the repository)
+├── requirements.txt                          dependencies for pip
+├── pyproject.toml, uv.lock                   the same dependencies for uv (exact versions pinned in uv.lock)
+├── LICENSE                                   CC BY-NC 4.0
+├── LICENSES/MPL-2.0.txt                      licence of the ecologits_vendor.json files
+└── NOTICE                                    licensing details and sources to cite
 ```
+
+### comparisons-cleer-2026-09
 
 `cleer_energy_calculator.ipynb`:
 
@@ -48,21 +54,25 @@ Part of this work is based on the EPSRC summer internship by Celeste Troncone ba
 
 ## Quick start
 
+Run the notebooks from inside their comparison folder, since they use paths relative to it.
+
 With pip:
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+cd comparisons-cleer-2026-09
 jupyter lab cleer_energy_calculator.ipynb
 ```
 
 Or with [uv](https://docs.astral.sh/uv/getting-started/installation/), in one step:
 
 ```bash
+cd comparisons-cleer-2026-09
 uv run jupyter lab cleer_energy_calculator.ipynb
 ```
 
-On the first run uv installs Python 3.11 if needed, creates `.venv/` and installs the exact dependency versions pinned
+On the first run uv installs Python 3.11 if needed, creates `.venv/` in the repository root and installs the exact dependency versions pinned
 in `uv.lock`. With uv, prefix the other commands in this README with `uv run`, for example
 `uv run python fetch_cleer_data.py`. To run a notebook without opening Jupyter (the executed copy, with outputs, is
 saved in `results/` and the original notebook is left unchanged):
@@ -108,23 +118,23 @@ Tested with Python 3.11, numpy 2.4, pandas 2.3, matplotlib 3.11 and nbformat 5.1
 * EnronQA, arXiv:2505.00263. ELITR Minuting Corpus (LREC 2022). Cohan et al. (2018), NAACL.
   Gidiotis & Tsoumakas, arXiv:2004.06190. Zhu et al. (2020), arXiv:2004.02016 (AMI statistics).
 
-Full source lists for each token anchor are in `auxiliary_data/scenario_anchors.json`.
+Full source lists for each token anchor are in `comparisons-cleer-2026-09/auxiliary_data/scenario_anchors.json`.
 
 ## Licence
 
 Copyright 2026 Caterina Doglioni, Alejandro Gallego Schmid, John Vass De Zomba, Celeste Troncone
 
 Except where noted, the contents of this repository (notebooks, `fetch_cleer_data.py`, documentation, the scenario and
-Joule/Oviedo input files, and the tables and figures in `results/`) are licensed under
+Joule/Oviedo input files, and the tables and figures in each `results/` folder) are licensed under
 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (`LICENSE`): reuse and adaptation are permitted for
 non-commercial purposes, with attribution.
 
-* `auxiliary_data/ecologits_vendor.json` holds parameters transcribed from EcoLogits and stays under the Mozilla Public
+* `auxiliary_data/ecologits_vendor.json` in each comparison folder holds parameters transcribed from EcoLogits and stays under the Mozilla Public
   License 2.0 (`LICENSES/MPL-2.0.txt`), as MPL-2.0 requires.
 * The CLEER data (CC BY-NC 4.0, Sustainable AI Group) is not redistributed; it is downloaded by `fetch_cleer_data.py`.
-  The tables and figures in `results/` contain values derived from it.
+  The tables and figures in the `results/` folders contain values derived from it.
 
-Details per file are in `NOTICE` and `auxiliary_data/README.md`.
+Details per file are in `NOTICE` and `comparisons-cleer-2026-09/auxiliary_data/README.md`.
 
 ## Declaration of use of generative AI for this project
 
