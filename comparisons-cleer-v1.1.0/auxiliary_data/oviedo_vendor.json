@@ -1,156 +1,222 @@
 {
-  "provenance": {
-    "citation": "Oviedo et al., \"Energy use of AI inference, efficiency pathways, and test-time scaling\", Joule (Cell Press), 2026",
-    "doi": "10.1016/j.joule.2026.102430",
-    "arxiv": "2509.20241",
-    "reproduction_note": "Monte Carlo reproduction and harmonization (host+idle uplift factor) carried out in an earlier session of this project; re-validated here against the paper's own headline numbers (Table 1 / abstract) before being extended to a longer output-token regime."
-  },
-  "equation": "E = PUE * P_node * L_out / (3.6 * TPS(L_in, L_out))  [Wh per query]",
-  "tps_benchmark_points_lin_lout_tps": {
-    "Llama 3.1 405B": [
-      [
-        500,
-        2000,
-        2050
-      ],
-      [
-        5000,
-        500,
-        480
-      ],
-      [
-        128,
-        128,
-        3732.4
-      ],
-      [
-        128,
-        2048,
-        4572.23
-      ],
-      [
-        128,
-        4096,
-        2911.42
-      ],
-      [
-        500,
-        2000,
-        3661.85
-      ],
-      [
-        1000,
-        1000,
-        2963.36
-      ],
-      [
-        1000,
-        2000,
-        3253.17
-      ],
-      [
-        1024,
-        2048,
-        3089.16
-      ],
-      [
-        2048,
-        128,
-        448.89
-      ],
-      [
-        2048,
-        2048,
-        2139.94
-      ],
-      [
-        5000,
-        500,
-        579.14
-      ],
-      [
-        20000,
-        2000,
-        370.26
-      ]
-    ],
-    "DeepSeek-R1": [
-      [
-        1024,
-        1024,
-        886.0
-      ],
-      [
-        500,
-        2000,
-        1300.0
-      ],
-      [
-        5000,
-        500,
-        378.0
-      ]
-    ],
-    "Nemotron Ultra 253B": [
-      [
-        500,
-        2000,
-        5200.0
-      ],
-      [
-        5000,
-        500,
-        720.0
-      ],
-      [
-        500,
-        128,
-        7530.0
-      ]
-    ]
-  },
-  "node_config_pmax_kw_tp": {
-    "Llama 3.1 405B": [
-      10.2,
-      8
-    ],
-    "DeepSeek-R1": [
-      12.5,
-      10
-    ],
-    "Nemotron Ultra 253B": [
-      10.2,
-      8
-    ]
-  },
-  "priors": {
-    "PUE_p5_p95": [
-      1.05,
-      1.4
-    ],
-    "Pnode_frac_of_pmax_p5_p95": [
-      0.4,
-      0.9
-    ],
-    "Lin_fixed": 500
-  },
-  "pooled_baseline_models": [
-    "Llama 3.1 405B",
-    "DeepSeek-R1",
-    "Nemotron Ultra 253B"
-  ],
-  "harmonization": {
-    "host_idle_uplift_factor": 1.15,
-    "note": "Oviedo's native boundary is accelerator x PUE only (no separate host/idle term). This factor (derived in an earlier session of this project from the Google fleet power breakdown: accelerator 58%, host CPU/DRAM 25%, idle 8%, PUE/other 9%) brings it onto the same full-facility boundary as CLEER and EcoLogits, both of which include host+idle explicitly."
-  },
-  "validated_reproduction_check": {
-    "traditional_300tok_Wh": {
-      "reproduction": 0.294,
-      "paper": 0.31
-    },
-    "test_time_5000tok_Wh": {
-      "reproduction": 3.512,
-      "paper": 3.91
-    }
+ "provenance": {
+  "citation": "Oviedo et al., \"Energy use of AI inference, efficiency pathways, and test-time scaling\", Joule (Cell Press), 2026",
+  "doi": "10.1016/j.joule.2026.102430",
+  "arxiv": "2509.20241",
+  "reproduction_note": "Parameters cross-checked against the official code (commit cc9dc82): the notebook's per-query function, run with the paper's own workloads, matches the official medians.",
+  "official_code": {
+   "repository": "https://github.com/microsoft/aienergy_simulation",
+   "commit": "cc9dc82a49f5d6cf64615c59d264aa34912f045e",
+   "note": "TPS points, node power and node-power prior follow the official code, which reproduces the paper's published medians exactly (0.308 Wh and 3.907 Wh). PUE follows the paper text (1.05-1.40); with the code's PUE range (1.05-1.60) this notebook reproduces the official medians. See 'paper_text_differences'."
   }
+ },
+ "equation": "E = PUE * P_node * L_eff / (3.6 * TPS(L_in, L_out))  [Wh per query]; main analysis L_eff = L_out; Supplemental Note S3 (as coded) L_eff = L_out + L_in/30",
+ "tps_benchmark_points_lin_lout_tps": {
+  "Llama 3.1 405B": [
+   [
+    128.0,
+    128.0,
+    3732.4
+   ],
+   [
+    2048.0,
+    128.0,
+    448.89
+   ],
+   [
+    5000.0,
+    500.0,
+    579.14
+   ],
+   [
+    500.0,
+    2000.0,
+    3661.85
+   ],
+   [
+    128.0,
+    2048.0,
+    4572.23
+   ],
+   [
+    500.0,
+    2000.0,
+    2050.0
+   ],
+   [
+    5000.0,
+    500.0,
+    480.0
+   ]
+  ],
+  "DeepSeek-R1": [
+   [
+    1024.0,
+    1024.0,
+    886.0
+   ],
+   [
+    500.0,
+    2000.0,
+    1300.0
+   ],
+   [
+    5000.0,
+    500.0,
+    378.0
+   ]
+  ],
+  "Nemotron Ultra 253B": [
+   [
+    500.0,
+    2000.0,
+    5200.0
+   ],
+   [
+    5000.0,
+    500.0,
+    720.0
+   ]
+  ]
+ },
+ "node_config_pmax_kw_tp": {
+  "Llama 3.1 405B": [
+   10.2,
+   8
+  ],
+  "DeepSeek-R1": [
+   12.8,
+   10
+  ],
+  "Nemotron Ultra 253B": [
+   10.2,
+   8
+  ]
+ },
+ "priors": {
+  "PUE_p5_p95": [
+   1.05,
+   1.4
+  ],
+  "Pnode_frac_of_pmax_p5_p95": [
+   0.4,
+   0.9
+  ],
+  "lognormal_rule": "median = geometric mean of p5 and p95 (official lognorm_params): PUE median 1.21, node power median 0.60 x Pmax",
+  "Lin_fixed": 500,
+  "PUE_note": "PUE follows the paper text (1.05-1.40, closer to hyperscaler fleets) rather than the official code (1.05-1.60, near the industry average); with the code's range all Joule/Oviedo values are 7% higher"
+ },
+ "pooled_baseline_models": [
+  "Llama 3.1 405B",
+  "DeepSeek-R1",
+  "Nemotron Ultra 253B"
+ ],
+ "harmonization": {
+  "host_idle_uplift_factor": 1.15,
+  "note": "Oviedo's native boundary is accelerator x PUE only (no separate host/idle term). This factor (derived in an earlier session of this project from the Google fleet power breakdown: accelerator 58%, host CPU/DRAM 25%, idle 8%, PUE/other 9%) brings it onto the same full-facility boundary as CLEER and EcoLogits, both of which include host+idle explicitly."
+ },
+ "validated_reproduction_check": {
+  "traditional_300tok_Wh": {
+   "official_code": 0.308,
+   "paper": 0.31
+  },
+  "test_time_5000tok_Wh": {
+   "official_code": 3.907,
+   "paper": 3.91
+  }
+ },
+ "tps_fit_rule": "log TPS = b0 + b1 log L_in + b2 log L_out (OLS) capped at the model's maximum observed TPS, for models with >= 3 points; models with 2 points use their maximum TPS (official create_tps_regression_models).",
+ "supplemental_note_s3": {
+  "input_weight": 0.03333333333333333,
+  "definition_in_code": "L_eff = L_out + L_in / 30 (sensitivity_linput_*_queries.py)",
+  "paper_text": "L_eff = L_in + L_out",
+  "baseline_medians_Wh_paper": {
+   "traditional": {
+    "500": 0.33,
+    "1000": 0.5,
+    "5000": 2.15
+   },
+   "test_time": {
+    "500": 3.92,
+    "1000": 5.12,
+    "5000": 12.24
+   }
+  }
+ },
+ "fleet_factor": {
+  "paper_text_beta": 1.31,
+  "paper_text_components": "1.10 network x 1.08 load x 1.10 redundancy",
+  "code_fuzz_factor": 1.3256,
+  "code_components": "1.10 x 1.076 x 1.12 (simulation_1B_*_queries.py)"
+ },
+ "paper_text_differences": {
+  "PUE_p5_p95": {
+   "paper_text": [
+    1.05,
+    1.4
+   ],
+   "code": [
+    1.05,
+    1.6
+   ],
+   "used_here": "paper_text"
+  },
+  "node_power": {
+   "paper_text": "log-normal centred at 0.7 Pmax, p5-p95 0.4-0.9 Pmax (not satisfiable together)",
+   "code": "p5-p95 0.4-0.9 Pmax, median 0.6 Pmax"
+  },
+  "DeepSeek_R1_Pmax_kW": {
+   "paper_text": 12.5,
+   "code": 12.8,
+   "linear_scaling_10.2x10/8": 12.75
+  },
+  "tps_points": "Table S1 lists additional points not in the code's model_throughput_DB.csv; they are kept under 'table_s1_additional_points' for the sensitivity check",
+  "baseline_pool": {
+   "paper_text": "three models above 200B parameters",
+   "code": "the three models with the highest median energy at each setting"
+  },
+  "summary_statistics": "code trims each model to p5-p95 then p10-p90 before pooling for the reported medians/IQRs; fleet totals use the untrimmed sum (= mean)"
+ },
+ "table_s1_additional_points": {
+  "Llama 3.1 405B": [
+   [
+    128,
+    4096,
+    2911.42
+   ],
+   [
+    1000,
+    1000,
+    2963.36
+   ],
+   [
+    1000,
+    2000,
+    3253.17
+   ],
+   [
+    1024,
+    2048,
+    3089.16
+   ],
+   [
+    2048,
+    2048,
+    2139.94
+   ],
+   [
+    20000,
+    2000,
+    370.26
+   ]
+  ],
+  "Nemotron Ultra 253B": [
+   [
+    500,
+    128,
+    7530.0
+   ]
+  ],
+  "note": "Points listed in the paper's Table S1 but absent from the official code's database; used only in the notebook's appendix sensitivity check. With them, Nemotron Ultra (3 points) is treated as max-only at 7,530 tok/s, as in the earlier notebook version."
+ }
 }

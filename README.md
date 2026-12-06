@@ -128,8 +128,9 @@ Tested with Python 3.11, numpy 2.4, pandas 2.3, matplotlib 3.11 and nbformat 5.1
 * ML.ENERGY Leaderboard v2.0 / v3.0; Caravaca et al. (2025), as tabulated in Oviedo et al. Table 1.
 * EnronQA, arXiv:2505.00263. ELITR Minuting Corpus (LREC 2022). Cohan et al. (2018), NAACL.
   Gidiotis & Tsoumakas, arXiv:2004.06190. Zhu et al. (2020), arXiv:2004.02016 (AMI statistics).
+* Jegham et al., arXiv:2505.09598; Z. Hausfather, "The real energy use of agentic AI", The Climate Brink (2026); Elsworth et al., arXiv:2508.15734.
 
-Full source lists for each token anchor are in `comparisons-cleer-v1.1.0/auxiliary_data/scenario_anchors.json`.
+Full source lists for each token anchor are in `comparisons-cleer-v1.0.0/auxiliary_data/scenario_anchors.json` and `comparisons-cleer-v1.1.0/auxiliary_data/scenario_anchors.json`.
 
 ## Licence
 
