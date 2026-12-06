@@ -3,7 +3,7 @@ name = "llm-inference-energy"
 version = "0.1.0"
 description = "Notebooks comparing CLEER, EcoLogits and Joule/Oviedo energy estimates for LLM inference"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11.5"
 dependencies = [
     "numpy>=2.0",
     "pandas>=2.2,<3",
@@ -14,3 +14,5 @@ dependencies = [
 
 [tool.uv]
 package = false
+# soupsieve is pulled in by jupyterlab (via nbconvert and beautifulsoup4); require 4.0 or newer
+constraint-dependencies = ["soupsieve>=4.0"]
