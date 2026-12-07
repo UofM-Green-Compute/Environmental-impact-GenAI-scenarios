@@ -26,17 +26,28 @@ Requirements: Python 3 with numpy, pandas, matplotlib and IPython (all already n
 |---|---|
 | 1 | Energy per task with Joule/Oviedo et al. (Joule 2026) as the central value (mean) and its 5-95% band, as a figure and a table, without and with reasoning |
 | 2 | The central values with the systematic uncertainty from the choice of method: the range of the means of CLEER, EcoLogits and Joule/Oviedo with the input fixed at 500 tokens, as factors below and above the central value |
-| 3 | The total energy of collective use from your inputs, with the uncertainties that survive aggregation, by month and by task |
+| 3 | The total energy of collective use from your inputs, for each group of users and summed, with the uncertainties that survive aggregation, by month and by task |
 | 4 | The CO2e of that energy with the UK Government (DESNZ/DEFRA) 2026 conversion factors |
 
 ## Inputs you change (section 3.3)
 
-| Variable | Meaning | Mock value |
-|---|---|---|
-| `N_MONTHS` | number of months | 12 |
-| `USERS_PER_MONTH` | active users per month: one number, or a list with one number per month | 20,000 |
-| `WORKING_DAYS_PER_MONTH` | days per month on which the tasks are done (30 for every day) | 21 |
-| `TASKS_PER_USER_PER_DAY` | for each task, (number without reasoning, number with reasoning) per user per day; fractions allowed (0.2 = once a week) | a few office tasks a day, one agentic session a week |
+`N_MONTHS` (mock value 12) and `USER_GROUPS`, a dictionary with one entry per group of users. The mock inputs have two
+groups, which are added up in the total and also shown separately in every table and figure:
+
+* **chat users** (mock: 15,000 per month), who work in a chat window: drafting, document summaries, long-form
+  summaries, long reports;
+* **integrated users** (mock: 5,000 per month), who use an assistant built into their applications (for example
+  Microsoft 365 Copilot): email search, drafting, meeting minutes, document summaries and agentic coding sessions.
+
+Each group has its own:
+
+| Key | Meaning |
+|---|---|
+| `users_per_month` | active users per month: one number, or a list with one number per month |
+| `working_days_per_month` | days per month on which the tasks are done (21 working days; 30 for every day) |
+| `tasks_per_user_per_day` | for each task, (number without reasoning, number with reasoning) per user per day; fractions allowed (0.2 = once a week); tasks the group does not do can be left out |
+
+To add a group (for example a pilot of power users), copy one entry and give it a new name.
 
 Two further choices are set at the top of the notebook and in section 2:
 
@@ -50,8 +61,11 @@ summary, long-form summary, long report and an agentic coding session.
 
 ## How the uncertainties are treated
 
-* **Central value**: total = number of tasks of each kind x mean energy of that kind of task. Means are used because
-  they are what add up to totals.
+* **Central value**: total = number of tasks of each kind x mean energy of that kind of task, added over the groups.
+  The energy per task is the same for every group; groups differ only in what and how much they do. Means are used
+  because they are what add up to totals.
+* The uncertainties below are given for the combined total, because the same data centres, servers and methods serve
+  all groups.
 * **Variation between individual requests** (most of the 5-95% band per task) averages out over many requests; the
   notebook prints its residual size, which is negligible for realistic numbers of users.
 * **Systematic uncertainties that do not average out** are reported next to the central value, not combined with it:
@@ -65,7 +79,8 @@ summary, long-form summary, long report and an agentic coding session.
 
 UK Government GHG conversion factors 2026 (DESNZ, published 11 June 2026), UK electricity, kg CO2e per kWh:
 generation 0.13096 (Scope 2, the headline), transmission and distribution losses 0.01299, well-to-tank 0.03682 and
-0.00359 (Scope 3). The notebook shows Scope 2, electricity consumed (generation + losses) and the full life cycle.
+0.00359 (Scope 3). The notebook shows Scope 2, electricity consumed (generation + losses) and the full life cycle, for all users
+and for each group.
 Source: https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting
 
 The DEFRA factor describes the UK grid. It is the right choice for UK reporting, but the models are served from data
@@ -78,7 +93,7 @@ Written to `results/` (ignored by git, like the first notebook's outputs):
 
 * `collective_1_per_task_central.png`, `collective_1_per_task_central.csv`: section 1
 * `collective_2_method_systematic.png`, `collective_2_method_systematic.csv`: section 2
-* `collective_3_energy.png`, `collective_3_tasks.csv`, `collective_3_energy_summary.csv`: section 3
+* `collective_3_energy.png`, `collective_3_tasks.csv`, `collective_3_groups.csv`, `collective_3_energy_summary.csv`: section 3
 * `collective_4_co2e.csv`: section 4
 
 ## Limitations
@@ -88,7 +103,7 @@ Written to `results/` (ignored by git, like the first notebook's outputs):
 * Each task is one model call in the first notebook. Assistants that make several calls per request (for example
   search, then answer, then check) use more energy.
 * Indexing (building the search index over a mailbox or document store) and training are not included.
-* For agentic work the method range is wide (a factor of about 10 with the mock inputs), mostly because the methods
+* For agentic work the method range is wide (a factor of about 7 with the mock inputs), mostly because the methods
   count the long, mostly cached context differently: quote the range, not only the central value.
 
 ## References
